@@ -13,7 +13,7 @@ export function Log() {
   const rows = all ? shippingLog : shippingLog.slice(0, FIRST);
 
   return (
-    <section id="log" className="shell scroll-mt-20 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+    <section id="log" className="shell scroll-mt-28 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
       <h2 className="title lg:sticky lg:top-28 lg:self-start">Shipping log</h2>
       <div>
         <ol>
@@ -46,7 +46,7 @@ export function Log() {
 
 export function Stack() {
   return (
-    <section className="shell pt-24 lg:pt-32">
+    <section className="shell pt-24 lg:pt-36">
       <h2 className="title">What I build with</h2>
       <dl className="mt-10 border-t border-line lg:mt-14">
         {stack.map((g) => (

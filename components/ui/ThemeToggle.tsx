@@ -32,6 +32,7 @@ export function ThemeToggle() {
 
   const target = useMotionValue(0);
   const x = useSpring(target, still ? { duration: 0.01 } : { stiffness: 480, damping: 27 });
+  const slide = useTransform(x, (v) => `${v / 16}rem`);
   const speed = useVelocity(x);
   const scaleX = useTransform(speed, (v) => (still ? 1 : 1 + clamp(Math.abs(v) / 900, 0, 0.55)));
   const scaleY = useTransform(scaleX, (v) => 1 / v);
@@ -59,7 +60,7 @@ export function ThemeToggle() {
       whileTap="press"
       className="relative h-8 w-14 shrink-0 rounded-full bg-sunken shadow-[inset_0_0_0_1px_var(--line)]"
     >
-      <motion.span style={{ x, scaleX, scaleY }} className="absolute left-1 top-1 block size-6">
+      <motion.span style={{ x: slide, scaleX, scaleY }} className="absolute left-1 top-1 block size-6">
         <motion.span
           variants={{ rest: { scaleX: 1, scaleY: 1 }, press: { scaleX: 1.25, scaleY: 0.78 } }}
           transition={{ type: "spring", stiffness: 600, damping: 18 }}

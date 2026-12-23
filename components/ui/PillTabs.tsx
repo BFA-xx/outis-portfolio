@@ -32,7 +32,7 @@ export function PillTabs({
   /** Names the group for screen readers. */
   label: string;
   tone?: "slime" | "ink";
-  /** Tighter padding, for five tabs across a phone. */
+  /** Tighter padding, for six tabs across a phone. */
   dense?: boolean;
   className?: string;
 }) {
@@ -87,7 +87,7 @@ export function PillTabs({
       />
       {items.map((item) => {
         const isOn = item.id === active;
-        const cls = `relative z-10 flex h-10 shrink-0 items-center gap-1.5 rounded-full ${dense ? "px-3 max-[374px]:px-2.5" : "px-4"} text-sm font-medium transition-colors duration-200 ${isOn ? on : "text-ink-2 hover:text-ink"}`;
+        const cls = `relative z-10 flex h-10 shrink-0 items-center gap-1.5 rounded-full ${dense ? "px-2.5 max-[374px]:px-2" : "px-4"} text-sm font-medium transition-colors duration-200 ${isOn ? on : "text-ink-2 hover:text-ink"}`;
         const inner = (
           <>
             {item.label}

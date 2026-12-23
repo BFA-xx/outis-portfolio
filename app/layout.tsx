@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { Field } from "@/components/site/Field";
 import { identity, xLink } from "@/lib/data";
 
 const host = Host_Grotesk({ subsets: ["latin"], variable: "--font-host", display: "swap" });
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="antialiased">
         <MotionConfig reducedMotion="user">
+          <Field />
           <Header />
           <main id="main">{children}</main>
           <Footer />

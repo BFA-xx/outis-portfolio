@@ -49,7 +49,7 @@ export function SearchExpand({
   return (
     <motion.div
       initial={false}
-      animate={{ width: open ? 264 : 48 }}
+      animate={{ width: open ? "16.5rem" : "3rem" }}
       transition={still ? { duration: 0 } : glide}
       className="relative flex h-12 max-w-full shrink-0 items-center overflow-hidden rounded-full bg-sunken focus-within:shadow-[inset_0_0_0_2px_var(--violet)]"
     >

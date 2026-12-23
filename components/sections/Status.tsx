@@ -54,8 +54,9 @@ export function Status() {
   const summary = `${up} of ${board.length} up`;
 
   return (
-    <section ref={root} id="status" className="shell grid gap-x-16 gap-y-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:py-24">
-      <div className="lg:sticky lg:top-28 lg:self-start">
+    <section ref={root} id="status" className="screen pb-16 pt-20 lg:pb-10">
+      <div className="shell grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+      <div>
         <h2 className="title">Is it still running?</h2>
         <p className="mt-5 max-w-[42ch] leading-relaxed text-ink-2">
           Anyone can post a screenshot. This page knocks on every one of these when you get here and tells you who answers.
@@ -70,7 +71,7 @@ export function Status() {
           const r = readings[p.slug];
           return (
             <li key={p.slug} className="border-b border-line">
-              <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_8.5rem]">
+              <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 py-4 transition-[padding] duration-300 hover:lg:pl-3 lg:py-[min(1rem,1.75svh)] sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_8.5rem]">
                 <span className="flex min-w-0 items-center gap-1.5 font-semibold tracking-tight">
                   <span className="truncate">{p.name}</span>
                   <ArrowUpRight size={15} aria-hidden className="shrink-0 text-ink-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
@@ -98,6 +99,7 @@ export function Status() {
           );
         })}
       </ul>
+      </div>
     </section>
   );
 }

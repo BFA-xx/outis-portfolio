@@ -6,8 +6,8 @@ import { ArrowUpRight, Check, Copy, Mail, MessageCircle, Send } from "lucide-rea
 import { socials, type SocialLink } from "@/lib/data";
 import { clamp } from "@/lib/motion";
 
-const WIDTH = 312;
-const HEIGHT = 260;
+const WIDTH = 19.5; // rem
+const HEIGHT = 16.25;
 
 export function XGlyph({ size = 16 }: { size?: number }) {
   return (
@@ -40,10 +40,11 @@ export function ContactMenu({ label, className }: { label: string; className: st
 
   const show = () => {
     const r = trigger.current!.getBoundingClientRect();
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
     const vw = document.documentElement.clientWidth;
-    const left = clamp(r.left + r.width / 2 - WIDTH / 2, 12, vw - WIDTH - 12);
+    const left = clamp(r.left + r.width / 2 - (WIDTH * rem) / 2, 12, vw - WIDTH * rem - 12);
     const below = window.innerHeight - r.bottom;
-    setPlace({ left: left - r.left, up: below < HEIGHT + 24 && r.top > below, originX: r.left + r.width / 2 - left });
+    setPlace({ left: left - r.left, up: below < HEIGHT * rem + 24 && r.top > below, originX: r.left + r.width / 2 - left });
   };
   const hide = (refocus = false) => { setPlace(null); if (refocus) trigger.current?.focus({ preventScroll: true }); };
 
@@ -107,7 +108,7 @@ export function ContactMenu({ label, className }: { label: string; className: st
             role="menu"
             aria-label="Ways to reach me"
             onKeyDown={onKeyDown}
-            style={{ left: place.left, width: WIDTH, transformOrigin: `${place.originX}px ${place.up ? "calc(100% + 12px)" : "-12px"}` }}
+            style={{ left: place.left, width: `${WIDTH}rem`, transformOrigin: `${place.originX}px ${place.up ? "calc(100% + 12px)" : "-12px"}` }}
             initial={still ? { opacity: 0 } : { opacity: 0, scale: 0.4 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={still ? { opacity: 0 } : { opacity: 0, scale: 0.7, transition: { duration: 0.13 } }}

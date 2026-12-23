@@ -93,13 +93,13 @@ export const projects: Project[] = [
     shipped: "Jun 2026",
     tagline: "Mint from every wallet, the moment a drop opens.",
     summary:
-      "Built for teams and collectors who need to mint reliably when it actually counts. Paste a contract or a link and the platform reads the drop, works out which wallets are eligible, times the open to the block, and executes, while refusing to spend on any transaction it can’t first prove safe.",
+      "Built for teams and collectors who need to mint reliably when it actually counts. On Solana, Bitcoin, NEAR and 20 EVM chains, paste a contract or a link and the platform reads the drop, works out which wallets are eligible, times the open to the block, and executes, while refusing to spend on any transaction it can’t first prove safe.",
     image: "/work/mintooor.webp",
     imageAlt: "Mintooor home page: Mint from every wallet, the moment a drop opens",
     liveUrl: "https://mint.koslabs.app/",
     pingable: true,
     facts: [
-      { label: "Runs on", value: "20 chains, live on mainnet" },
+      { label: "Runs on", value: "20 EVM chains, plus Solana, Bitcoin and NEAR" },
       { label: "Used from", value: "Telegram, Mini App and web" },
       { label: "Scale", value: "1,200+ wallets under automation" },
     ],
@@ -108,6 +108,7 @@ export const projects: Project[] = [
     solution:
       "One paste-and-go flow. The platform finds the right contract, checks every wallet for eligibility, waits for the exact open, and executes across chains. Nothing is signed until a simulation proves it safe. When a sale opens, a stream of pre-signed transactions is already queued across the flip, and a factory contract fits dozens of mints into one transaction.",
     capabilities: [
+      "Works across Solana, Bitcoin, NEAR and 20 EVM chains from the same account.",
       "Reads any drop automatically, including standard mints, launchpads, free-then-paid, bonding curves, proof-of-work and timed free lanes it proves by simulation.",
       "Fires a pipelined stream of pre-signed transactions across the sale flip, so the shot is already in the queue when the open lands.",
       "A mint factory contract and EIP-7702 batching put many mints in one transaction and one queue slot.",
@@ -120,7 +121,7 @@ export const projects: Project[] = [
       "Simulates every transaction and blocks malicious approvals, so bad data never reaches the chain.",
     ],
     engineering:
-      "A pnpm monorepo: a NestJS API for chain logic, a grammY Telegram bot for the interface, and a Next.js dashboard. viem drives the chain with a resilient multi-RPC fallback; seaport-js powers listings and sweeps. State lives in Postgres and Redis. The whole stack runs 24/7 on a dedicated server, with snipe, copy and reminder rules that survive every restart. Wallet keys are sealed with AWS KMS, an off-box watchdog checks production every two minutes, and Claude powers the drop takes and deep research.",
+      "A pnpm monorepo: a NestJS API for chain logic, a grammY Telegram bot for the interface, and a Next.js dashboard. viem drives the EVM chains with a resilient multi-RPC fallback; seaport-js powers listings and sweeps. State lives in Postgres and Redis. The whole stack runs 24/7 on a dedicated server, with snipe, copy and reminder rules that survive every restart. Wallet keys are sealed with AWS KMS, an off-box watchdog checks production every two minutes, and Claude powers the drop takes and deep research.",
     why: "It started as a way to mint one drop without fat-fingering a contract address. Every manual step I removed exposed the next one, so it grew into a full engine. It has handled real money on mainnet since day one.",
     stack: ["TypeScript", "NestJS", "Next.js", "grammY", "viem", "seaport-js", "Solidity", "Claude API", "PostgreSQL", "Redis", "AWS EC2", "AWS KMS"],
   },
@@ -583,6 +584,7 @@ export interface LogEntry {
 }
 
 export const shippingLog: LogEntry[] = [
+  { id: "beyond-evm", when: "Dec 2026", title: "Took Mintooor beyond EVM", detail: "Solana, Bitcoin and NEAR are now supported next to the 20 EVM chains.", slug: "mintooor" },
   { id: "artcheck", when: "Dec 2026", title: "Released artcheck", detail: "A free check for copied NFT art, with 166,989 known artworks behind it.", slug: "artcheck" },
   { id: "docs", when: "Dec 2026", title: "Published the Mintooor docs", detail: "A full guide to setup, every feature and its defaults." },
   { id: "squeek", when: "Nov 2026", title: "Shipped three Squeekchain builds", detail: "A walkable 3D archive, a provably fair arcade and a survival game with its own 3D runner.", slug: "squeek-arcade" },
@@ -603,18 +605,19 @@ export const shippingLog: LogEntry[] = [
 export const stack: { label: string; items: string[] }[] = [
   {
     label: "Chains",
-    items: ["Ethereum", "Base", "Arbitrum", "Optimism", "Polygon", "BNB Chain", "opBNB", "Linea", "Blast", "Scroll", "Zora", "Shape", "Stable", "Robinhood Chain", "Elysium", "Abstract", "Ink", "Unichain", "HyperEVM", "Arc", "NEAR"],
+    items: ["Ethereum", "Solana", "Bitcoin", "NEAR", "Base", "Arbitrum", "Optimism", "Polygon", "BNB Chain", "opBNB", "Linea", "Blast", "Scroll", "Zora", "Shape", "Stable", "Robinhood Chain", "Elysium", "Abstract", "Ink", "Unichain", "HyperEVM", "Arc"],
   },
   { label: "Onchain", items: ["viem", "ethers.js", "wagmi", "WalletConnect", "Seaport", "Solidity", "EIP-7702"] },
   { label: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Three.js"] },
   { label: "Backend", items: ["NestJS", "Node.js", "PostgreSQL", "Prisma", "Redis"] },
-  { label: "Running it", items: ["Vercel", "AWS EC2", "Docker", "PM2", "GitHub Actions", "Railway"] },
+  { label: "Running it", items: ["Vercel", "Neon", "Supabase", "AWS EC2", "Docker", "PM2", "GitHub Actions", "Railway"] },
 ];
 
 export const navItems = [
   { id: "work", label: "Work" },
   { id: "status", label: "Status" },
+  { id: "play", label: "Play" },
   { id: "start", label: "Hire me" },
-  { id: "notes", label: "How I work" },
+  { id: "notes", label: "How I work", short: "Notes" },
   { id: "log", label: "Log" },
 ] as const;

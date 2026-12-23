@@ -41,7 +41,8 @@ export function Header() {
   return (
     <>
       <a href="#main" className="btn btn-slime fixed left-4 top-3 z-[60] -translate-y-24 focus:translate-y-0">Skip to content</a>
-      <header className="sticky top-0 z-40 bg-bg">
+      <header className="sticky top-0 z-40">
+        <div aria-hidden className="scrim pointer-events-none absolute inset-x-0 top-0 -z-10 h-24" />
         <div className="shell flex h-20 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -60,7 +61,7 @@ export function Header() {
       {/* On phones the same tabs sit in thumb reach. */}
       {home && (
         <nav aria-label="Sections" className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 lg:hidden">
-          <PillTabs items={items} active={active} label="Sections" dense className="raised max-w-full bg-surface" />
+          <PillTabs items={items.map((n) => ("short" in n ? { ...n, label: n.short } : n))} active={active} label="Sections" dense className="raised max-w-full bg-surface" />
         </nav>
       )}
     </>

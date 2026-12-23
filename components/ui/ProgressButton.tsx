@@ -19,9 +19,9 @@ export function ProgressButton({ state, value, total, idle, done, ok, onClick }:
       aria-disabled={state !== "idle"}
       whileTap={state === "idle" && !still ? { scale: 0.96 } : undefined}
       initial={false}
-      animate={{ height: running ? 14 : 48, width: 196 }}
+      animate={{ height: running ? "0.875rem" : "3rem" }}
       transition={still ? { duration: 0 } : glide}
-      className="relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-sunken text-sm font-semibold"
+      className="relative grid w-49 shrink-0 place-items-center overflow-hidden rounded-full bg-sunken text-sm font-semibold"
     >
       <motion.span
         aria-hidden

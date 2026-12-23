@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
 
   return (
-    <article className="shell pt-6">
+    <article className="shell shell-read pt-6">
       <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink"><ArrowLeft size={15} /> All work</Link>
 
       <header className="mt-10 grid items-end gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
