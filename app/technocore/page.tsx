@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { TechnocoreGuide } from "@/components/sections/TechnocoreGuide";
 
 export const metadata: Metadata = {
-  title: "Technocore Without a Laptop // OUTIS",
+  title: "Technocore Without a Laptop",
   description:
     "A beginner field guide to creating your own Technocore DID and publishing a signed message using only a phone. Covers GitHub Codespaces and Termux, and where your private key is born on each route.",
   alternates: { canonical: "/technocore" },
