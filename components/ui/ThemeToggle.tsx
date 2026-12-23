@@ -18,7 +18,7 @@ const subscribe = (cb: () => void) => {
 
 function apply(next: Theme) {
   document.documentElement.dataset.theme = next;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#16111d" : "#f4f7f1");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#08090c" : "#f4f7f1");
   try { localStorage.setItem("theme", next); } catch { /* private mode */ }
 }
 

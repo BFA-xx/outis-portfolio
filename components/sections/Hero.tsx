@@ -7,9 +7,9 @@ import { PixelPortrait } from "../site/PixelPortrait";
 export function Hero() {
   return (
     <div className="overflow-x-clip">
-      <section className="shell grid min-h-[calc(100svh-5rem)] content-center items-center gap-x-12 gap-y-[clamp(1rem,3svh,2rem)] pb-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pb-8">
+      <section className="shell grid min-h-[calc(100svh-5rem)] content-center items-center gap-x-12 gap-y-[clamp(1rem,3svh,2rem)] pb-24 lg:grid-cols-[minmax(0,1fr)_auto] lg:pb-8">
       <div className="order-2 lg:order-1">
-        <h1 className="text-[clamp(2.2rem,11.4vw,5rem)] font-semibold leading-[1.02] tracking-[-0.045em] lg:text-[min(6vw,8rem,13.5svh)]">
+        <h1 className="text-[clamp(2.2rem,11.4vw,5rem)] font-semibold leading-[1.02] tracking-[-0.045em] lg:text-[min(7vw,9.5rem,15svh)]">
           <span className="block whitespace-nowrap">Hey, I’m Outis.</span>
           <span className="whitespace-nowrap">Greek for </span>
           <span className="px-corners inline-block bg-slime px-[0.16em] pb-[0.1em] font-pixel font-normal leading-[0.95] tracking-normal text-slime-ink">nobody</span>
@@ -26,7 +26,7 @@ export function Hero() {
           <span className="flex items-center gap-1.5"><Clock /> where I am</span>
         </p>
       </div>
-      <div data-field-focus className="order-1 w-[clamp(6.5rem,calc(100svh-35rem),min(58vw,20rem))] lg:order-2 lg:w-[min(100%,calc(100svh-10rem))] lg:justify-self-end">
+      <div data-field-focus className="order-1 w-[clamp(6rem,calc(100svh-36rem),min(44vw,16rem))] lg:order-2 lg:w-[min(32vw,calc(100svh-16rem))]">
         <PixelPortrait alt="Pixel art of a green hoodie and a VR visor with nobody inside." />
       </div>
       </section>

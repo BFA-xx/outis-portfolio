@@ -12,8 +12,8 @@ const vert = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 const frag = `
 precision highp float;
 uniform vec2 uRes;
-uniform float uTime, uScroll, uHero, uAmbient, uGlow;
-uniform vec3 uA, uB, uFocus;
+uniform float uTime, uScroll, uHero, uAmbient, uGlow, uClear;
+uniform vec3 uA, uB, uLit, uFocus;
 uniform vec3 uPoint;
 uniform vec4 uRip[${RIPPLES}];
 
@@ -36,28 +36,28 @@ void main(){
   float v=fbm(p*.9+q*2.1+vec2(-t*.7,t*.5));
   float body=smoothstep(.34,.80,v);
   float edge=smoothstep(.10,.80,length((uv-.5)*vec2(1.05,1.15)));
-  float a=body*mix(.35,1.,edge)*uAmbient*mix(.6,1.,uHero);
+  float air=body*mix(.35,1.,edge)*uAmbient*mix(.6,1.,uHero);
 
   float d=length(c-uFocus.xy);
-  a+=exp(-pow(d/(uFocus.z*1.1),2.))*(.6+.5*q.x)*uGlow*uHero;
+  float lit=exp(-pow(d/(uFocus.z*1.1),2.))*(.6+.5*q.x)*uGlow*uHero;
+
+  air*=1.-smoothstep(0.,.75,lit/max(uGlow,.001))*uClear;
 
   vec2 k=c-uPoint.xy;
-  a+=uPoint.z*exp(-dot(k,k)/(46.*46.));
+  lit+=uPoint.z*exp(-dot(k,k)/(46.*46.));
 
-  float ring=0.;
   for(int i=0;i<${RIPPLES};i++){
     float r=uRip[i].z*95.;
     float w=5.+uRip[i].z*9.;
     float e=(length(c-uRip[i].xy)-r)/w;
-    ring+=uRip[i].w*exp(-e*e)*exp(-uRip[i].z*1.5);
+    lit+=uRip[i].w*exp(-e*e)*exp(-uRip[i].z*1.5);
   }
-  a+=ring;
 
-  // Fine steps: enough grain to stop the colour banding, too little to see.
-  a=floor(clamp(a,0.,.4)*90.+b8(c))/90.;
+  // The air and the light keep their own colours: blended, they turn to mud.
   float mixer=smoothstep(.42,.62,fbm(p*.55-q*.9+t*.4));
-  vec3 col=mix(uA,uB,mixer*(1.-clamp(ring*2.,0.,1.)));
-  gl_FragColor=vec4(col*a,a);
+  vec4 o=vec4(mix(uA,uB,mixer),1.)*air+vec4(uLit,1.)*lit;
+  // One level of grain, so the gradients never show bands.
+  gl_FragColor=floor(o*255.+b8(c))/255.;
 }`;
 
 const rgb = (name: string): [number, number, number] => {
@@ -90,7 +90,7 @@ export function Field() {
     gl.enableVertexAttribArray(at);
     gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
     const u = (n: string) => gl.getUniformLocation(prog, n);
-    const loc = { res: u("uRes"), time: u("uTime"), scroll: u("uScroll"), hero: u("uHero"), ambient: u("uAmbient"), glow: u("uGlow"), a: u("uA"), b: u("uB"), focus: u("uFocus"), point: u("uPoint"), rip: u("uRip") };
+    const loc = { res: u("uRes"), time: u("uTime"), scroll: u("uScroll"), hero: u("uHero"), ambient: u("uAmbient"), glow: u("uGlow"), clear: u("uClear"), a: u("uA"), b: u("uB"), lit: u("uLit"), focus: u("uFocus"), point: u("uPoint"), rip: u("uRip") };
 
     let cell = 4;
     let raf = 0;
@@ -118,11 +118,13 @@ export function Field() {
 
     const theme = () => {
       const dark = document.documentElement.dataset.theme === "dark";
-      gl.uniform3fv(loc.a, rgb("--slime"));
-      gl.uniform3fv(loc.b, rgb("--violet"));
-      light = dark ? 0.035 : 0.05;
-      gl.uniform1f(loc.ambient, dark ? 0.05 : 0.07);
-      gl.uniform1f(loc.glow, dark ? 0.07 : 0.1);
+      gl.uniform3fv(loc.a, rgb("--field-a"));
+      gl.uniform3fv(loc.b, rgb("--field-b"));
+      gl.uniform3fv(loc.lit, rgb("--field-lit"));
+      light = dark ? 0.045 : 0.05;
+      gl.uniform1f(loc.clear, dark ? 1 : 0);
+      gl.uniform1f(loc.ambient, dark ? 0.09 : 0.07);
+      gl.uniform1f(loc.glow, dark ? 0.15 : 0.1);
       if (still) paint();
     };
     const size = () => {

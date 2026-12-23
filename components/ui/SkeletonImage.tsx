@@ -11,7 +11,7 @@ export function SkeletonImage({ src, alt, sizes, preload = false, className = ""
   const still = useReducedMotion();
 
   return (
-    <div className={`px-corners relative aspect-[16/10] w-full overflow-hidden bg-sunken ${className}`}>
+    <div className={`px-corners relative aspect-[16/10] w-full overflow-hidden bg-sunken after:pointer-events-none after:absolute after:inset-0 after:shadow-[inset_0_0_0_1px_var(--line)] ${className}`}>
       <Image
         src={src}
         alt={alt}

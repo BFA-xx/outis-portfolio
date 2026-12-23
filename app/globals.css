@@ -2,7 +2,7 @@
 
 /* ─────────────────────────────────────────────────────────────────────────
    OUTIS. Everything comes off the portrait: hoodie green, visor violet.
-   Light is the hoodie. Dark is the visor pulled down.
+   Light is the hoodie. Dark is the room it glows in.
    ───────────────────────────────────────────────────────────────────────── */
 :root {
   --bg: #f4f7f1;
@@ -15,22 +15,30 @@
   --slime: #74e03c;
   --slime-ink: #0c2205;
   --violet: #5f3ccb;
+  --field-lit: #74e03c;
+  --field-a: #74e03c;
+  --field-b: #5f3ccb;
   --shadow: 16 26 16;
   --gutter: clamp(1rem, 1.5vw, 2rem);
   color-scheme: light;
 }
 
+/* Dark is a cool, neutral near-black. Panels get lighter as they come forward,
+   and the only real colour is the light coming off the portrait. */
 [data-theme="dark"] {
-  --bg: #16111d;
-  --surface: #211a2b;
-  --sunken: #0f0b14;
-  --ink: #f2eef7;
-  --ink-2: #b8aec6;
-  --ink-3: #9589a6;
-  --line: #372d45;
-  --slime: #82ea4c;
-  --slime-ink: #0c2205;
-  --violet: #b79cff;
+  --bg: #08090c;
+  --surface: #1b1d24;
+  --sunken: #111318;
+  --ink: #f4f5f8;
+  --ink-2: #a8acb9;
+  --ink-3: #878c9b;
+  --line: #262931;
+  --slime: #86f04e;
+  --slime-ink: #0a1f05;
+  --violet: #a893ff;
+  --field-lit: #16e23a;
+  --field-a: #2b5cff;
+  --field-b: #7a4dff;
   --shadow: 0 0 0;
   color-scheme: dark;
 }
