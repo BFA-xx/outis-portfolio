@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
 
   return (
-    <article className="shell shell-read pt-6">
+    <article className="shell pt-6">
       <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink"><ArrowLeft size={15} /> All work</Link>
 
       <header className="mt-10 grid items-end gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
@@ -51,27 +51,32 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </header>
 
-      <SkeletonImage src={p.image} alt={p.imageAlt} sizes="(max-width: 1280px) 100vw, 1216px" preload className="mt-12" />
-
-      <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-4">
-        {[{ label: "Shipped", value: p.shipped }, ...p.facts].map((f) => (
-          <div key={f.label}><dt className="text-sm text-ink-3">{f.label}</dt><dd className="mt-1 font-semibold leading-snug">{f.value}</dd></div>
-        ))}
-      </dl>
+      <div className="mt-10 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <SkeletonImage src={p.image} alt={p.imageAlt} sizes="(min-width: 1024px) 62vw, 100vw" preload />
+        <dl className="flex flex-col border-t border-line">
+          {[{ label: "Shipped", value: p.shipped }, ...p.facts].map((f) => (
+            <div key={f.label} className="flex flex-1 flex-col justify-center border-b border-line py-4"><dt className="text-sm text-ink-3">{f.label}</dt><dd className="mt-1 text-lg font-semibold leading-snug lg:text-xl">{f.value}</dd></div>
+          ))}
+        </dl>
+      </div>
 
       <div className="mt-16 grid gap-x-16 gap-y-14 lg:mt-24 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="space-y-14">
           <p className="text-xl leading-relaxed lg:text-2xl lg:leading-relaxed">{p.summary}</p>
-          <Part title="The problem">{p.problem}</Part>
-          <Part title="What I did about it">{p.solution}</Part>
+          <div className="grid gap-x-12 gap-y-14 xl:grid-cols-2">
+            <Part title="The problem">{p.problem}</Part>
+            <Part title="What I did about it">{p.solution}</Part>
+          </div>
           <section>
             <h2 className="text-lg font-semibold tracking-tight">What it does</h2>
             <ul className="mt-4 border-t border-line">
-              {p.capabilities.map((c) => <li key={c} className="max-w-[72ch] border-b border-line py-4 leading-relaxed text-ink-2">{c}</li>)}
+              {p.capabilities.map((c) => <li key={c} className="border-b border-line py-4 leading-relaxed text-ink-2">{c}</li>)}
             </ul>
           </section>
-          <Part title="Under the hood">{p.engineering}</Part>
-          {p.why && <Part title="Why I built it">{p.why}</Part>}
+          <div className={`grid gap-x-12 gap-y-14 ${p.why ? "xl:grid-cols-2" : ""}`}>
+            <Part title="Under the hood">{p.engineering}</Part>
+            {p.why && <Part title="Why I built it">{p.why}</Part>}
+          </div>
         </div>
         <aside className="space-y-10 lg:sticky lg:top-28 lg:self-start">
           <div>
@@ -102,7 +107,7 @@ function Part({ title, children }: { title: string; children: React.ReactNode })
   return (
     <section>
       <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
-      <p className="mt-3 max-w-[68ch] leading-relaxed text-ink-2">{children}</p>
+      <p className="mt-3 leading-relaxed text-ink-2">{children}</p>
     </section>
   );
 }

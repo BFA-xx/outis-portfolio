@@ -15,11 +15,14 @@ import {
 // data in lib/data.ts, nothing rewired.
 const DID = "did:key:z6Mkpk4BnkfUb7opwXmtPakygVytqNmC9ckpgseNNnJrFFAy";
 
+// Every part of the guide is one row: what it is on the left, how on the right.
+const ROW = "grid grid-cols-1 gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:[&>:not(:first-child)]:col-start-2";
+
 // Tap and hold selects the whole command on a phone, which is the only way most
 // readers of this page will be copying anything.
 function Cmd({ children }: { children: string }) {
   return (
-    <pre className="select-all overflow-x-auto rounded-lg border border-line bg-sunken px-4 py-3 font-mono text-[12px] leading-relaxed text-ink sm:text-[13px]">
+    <pre className="select-all overflow-x-auto rounded-lg border border-line bg-sunken px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
       {children}
     </pre>
   );
@@ -45,7 +48,7 @@ function Step({ n, children }: { n: number; children: React.ReactNode }) {
 }
 
 function Body({ children }: { children: React.ReactNode }) {
-  return <p className="text-sm leading-relaxed text-ink-2">{children}</p>;
+  return <p className="leading-relaxed text-ink-2">{children}</p>;
 }
 
 function GuideHeading({
@@ -58,15 +61,15 @@ function GuideHeading({
   blurb?: string;
 }) {
   return (
-    <div className="mb-12 sm:mb-16">
+    <div className="lg:sticky lg:top-28 lg:self-start">
       <div className="mb-4 flex items-center gap-3">
         <span className="font-medium text-sm text-violet">{index}</span>
       </div>
-      <h2 className="max-w-2xl text-3xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl">
+      <h2 className="title">
         {title}
       </h2>
       {blurb && (
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-2 sm:text-base">
+        <p className="mt-4 max-w-[52ch] leading-relaxed text-ink-2">
           {blurb}
         </p>
       )}
@@ -76,7 +79,7 @@ function GuideHeading({
 
 export function TechnocoreGuide() {
   return (
-    <section className="relative mx-auto max-w-[820px] px-5 py-24 sm:px-8 sm:py-32">
+    <section className="shell pb-10 pt-6">
       <Link
         href="/"
         className="font-medium mb-10 inline-flex items-center gap-2 text-sm text-ink-3 transition-colors hover:text-violet"
@@ -85,13 +88,14 @@ export function TechnocoreGuide() {
         Back to the site
       </Link>
 
+      <div className={ROW}>
       <GuideHeading
         index="TECHNOCORE // FIELD GUIDE"
         title="Technocore without a laptop."
         blurb="Create your own Technocore DID and publish a signed message using nothing but a phone."
       />
 
-      <div className="flex flex-col gap-14">
+      <div className="flex flex-col gap-5">
         {/* Identity strip: makes the page verifiably mine. */}
         <div
           className="bg-surface shadow-[inset_0_0_0_1px_var(--line)] rounded-xl px-5 py-4"
@@ -131,8 +135,12 @@ export function TechnocoreGuide() {
           </p>
         </div>
 
+      </div>
+      </div>
+
+      <div className="mt-20 flex flex-col gap-20 lg:mt-28 lg:gap-28">
         {/* Routes */}
-        <div className="flex flex-col gap-5">
+        <div className={ROW}>
           <GuideHeading
             index="01 // CHOOSE A ROUTE"
             title="Three ways in, one real difference."
@@ -167,7 +175,7 @@ export function TechnocoreGuide() {
         </div>
 
         {/* Route A */}
-        <div className="flex flex-col gap-6">
+        <div className={ROW}>
           <GuideHeading
             index="02 // ROUTE A"
             title="Codespaces, from any phone."
@@ -212,7 +220,7 @@ export function TechnocoreGuide() {
         </div>
 
         {/* Route B */}
-        <div className="flex flex-col gap-6">
+        <div className={ROW}>
           <GuideHeading
             index="03 // ROUTE B"
             title="Termux, entirely on your Android."
@@ -252,7 +260,7 @@ cd technocore-did-starter`}</Cmd>
         </div>
 
         {/* Shared */}
-        <div className="flex flex-col gap-6">
+        <div className={ROW}>
           <GuideHeading
             index="04 // EVERYONE"
             title="Make your identity."
@@ -326,7 +334,7 @@ Confirm identity passphrase:`}</Out>
         </div>
 
         {/* Contribution */}
-        <div className="flex flex-col gap-6">
+        <div className={ROW}>
           <GuideHeading
             index="05 // THEN"
             title="Make something worth pointing at."

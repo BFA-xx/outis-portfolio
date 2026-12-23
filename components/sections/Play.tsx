@@ -71,7 +71,7 @@ export function Play() {
     });
     navigator.vibrate?.(18);
     const r = canvas.current?.getBoundingClientRect();
-    if (r) ripple(r.left + r.width * 0.66, r.top + r.height / 2, 0.55);
+    if (r) ripple(r.left + r.width * 0.66, r.top + r.height / 2);
   }, []);
 
   const start = () => {

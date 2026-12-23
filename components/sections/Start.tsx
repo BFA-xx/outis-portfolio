@@ -40,7 +40,7 @@ export function Start() {
     : `mailto:${email}?subject=${encodeURIComponent("New project")}&body=${encodeURIComponent(message)}`;
 
   const send = () => {
-    ripple(window.innerWidth * 0.75, window.innerHeight * 0.5, 0.5);
+    ripple(window.innerWidth * 0.75, window.innerHeight * 0.5);
     if (via === "email") { window.location.href = link; return; }
     const tab = window.open(link, "_blank");
     if (tab) tab.opener = null;

@@ -3,8 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 
-const TRAIL = 12;
-const RIPPLES = 5;
+const RIPPLES = 3;
 
 const vert = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 
@@ -13,9 +12,9 @@ const vert = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 const frag = `
 precision highp float;
 uniform vec2 uRes;
-uniform float uTime, uScroll, uHero, uAmbient, uGlow, uTouch;
+uniform float uTime, uScroll, uHero, uAmbient, uGlow;
 uniform vec3 uA, uB, uFocus;
-uniform vec3 uTrail[${TRAIL}];
+uniform vec3 uPoint;
 uniform vec4 uRip[${RIPPLES}];
 
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -35,17 +34,15 @@ void main(){
   // Warp the noise with more noise and it starts to move like liquid.
   vec2 q=vec2(fbm(p+vec2(t,-t*.6)),fbm(p+vec2(5.2-t*.8,1.3+t)));
   float v=fbm(p*.9+q*2.1+vec2(-t*.7,t*.5));
-  float body=smoothstep(.40,.74,v);
-  float vein=1.-smoothstep(0.,.045,abs(v-.52));
-  float edge=smoothstep(.12,.78,length((uv-.5)*vec2(1.05,1.15)));
-  float a=(body*.75+vein*.45)*mix(.5,1.,edge)*uAmbient*mix(.62,1.,uHero);
+  float body=smoothstep(.34,.80,v);
+  float edge=smoothstep(.10,.80,length((uv-.5)*vec2(1.05,1.15)));
+  float a=body*mix(.35,1.,edge)*uAmbient*mix(.6,1.,uHero);
 
   float d=length(c-uFocus.xy);
-  a+=exp(-pow(d/(uFocus.z*1.15),2.))*(.45+.8*q.x)*uGlow*uHero;
+  a+=exp(-pow(d/(uFocus.z*1.1),2.))*(.6+.5*q.x)*uGlow*uHero;
 
-  float touch=0.;
-  for(int i=0;i<${TRAIL};i++){vec2 k=c-uTrail[i].xy;touch+=uTrail[i].z*exp(-dot(k,k)/(16.*16.));}
-  a+=min(touch,1.)*uTouch*(.55+.9*q.y);
+  vec2 k=c-uPoint.xy;
+  a+=uPoint.z*exp(-dot(k,k)/(46.*46.));
 
   float ring=0.;
   for(int i=0;i<${RIPPLES};i++){
@@ -56,8 +53,8 @@ void main(){
   }
   a+=ring;
 
-  float steps=7.;
-  a=floor(clamp(a,0.,.9)*steps*1.6+b8(c))/(steps*1.6);
+  // Fine steps: enough grain to stop the colour banding, too little to see.
+  a=floor(clamp(a,0.,.4)*90.+b8(c))/90.;
   float mixer=smoothstep(.42,.62,fbm(p*.55-q*.9+t*.4));
   vec3 col=mix(uA,uB,mixer*(1.-clamp(ring*2.,0.,1.)));
   gl_FragColor=vec4(col*a,a);
@@ -69,7 +66,7 @@ const rgb = (name: string): [number, number, number] => {
 };
 
 /** Send a ring through the background from a point on screen. */
-export const ripple = (x: number, y: number, power = 0.5) => window.dispatchEvent(new CustomEvent("field:ripple", { detail: { x, y, power } }));
+export const ripple = (x: number, y: number, power = 0.16) => window.dispatchEvent(new CustomEvent("field:ripple", { detail: { x, y, power } }));
 
 export function Field() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -93,18 +90,18 @@ export function Field() {
     gl.enableVertexAttribArray(at);
     gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
     const u = (n: string) => gl.getUniformLocation(prog, n);
-    const loc = { res: u("uRes"), time: u("uTime"), scroll: u("uScroll"), hero: u("uHero"), ambient: u("uAmbient"), glow: u("uGlow"), touch: u("uTouch"), a: u("uA"), b: u("uB"), focus: u("uFocus"), trail: u("uTrail"), rip: u("uRip") };
+    const loc = { res: u("uRes"), time: u("uTime"), scroll: u("uScroll"), hero: u("uHero"), ambient: u("uAmbient"), glow: u("uGlow"), a: u("uA"), b: u("uB"), focus: u("uFocus"), point: u("uPoint"), rip: u("uRip") };
 
     let cell = 4;
     let raf = 0;
     let last = 0;
     let time = 40; // start somewhere already interesting
-    let beat = 1.2;
     let drift = window.scrollY;
-    const trail = new Float32Array(TRAIL * 3);
+    const point = [0, 0, 0]; // a soft light that follows the cursor a little behind
+    let goal: [number, number] | null = null;
     const rip = new Float32Array(RIPPLES * 4).fill(0).map((_, i) => (i % 4 === 2 ? 99 : 0));
-    let head = 0;
     let nextRip = 0;
+    let light = 0;
 
     const paint = () => {
       const top = window.scrollY;
@@ -114,19 +111,18 @@ export function Field() {
       const spot = top < window.innerHeight ? document.querySelector("[data-field-focus]")?.getBoundingClientRect() : undefined;
       gl.uniform1f(loc.hero, spot ? Math.max(0, 1 - top / (window.innerHeight * 0.9)) : 0);
       if (spot) gl.uniform3f(loc.focus, (spot.left + spot.width / 2) / cell, (spot.top + spot.height / 2) / cell, spot.width / cell);
-      gl.uniform3fv(loc.trail, trail);
+      gl.uniform3f(loc.point, point[0] / cell, point[1] / cell, point[2]);
       gl.uniform4fv(loc.rip, rip);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      return spot;
     };
 
     const theme = () => {
       const dark = document.documentElement.dataset.theme === "dark";
       gl.uniform3fv(loc.a, rgb("--slime"));
       gl.uniform3fv(loc.b, rgb("--violet"));
-      gl.uniform1f(loc.ambient, dark ? 0.15 : 0.17);
-      gl.uniform1f(loc.glow, dark ? 0.24 : 0.4);
-      gl.uniform1f(loc.touch, dark ? 0.32 : 0.5);
+      light = dark ? 0.035 : 0.05;
+      gl.uniform1f(loc.ambient, dark ? 0.05 : 0.07);
+      gl.uniform1f(loc.glow, dark ? 0.07 : 0.1);
       if (still) paint();
     };
     const size = () => {
@@ -155,32 +151,26 @@ export function Field() {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       time += dt;
-      for (let i = 2; i < trail.length; i += 3) trail[i] *= Math.pow(0.045, dt);
-      for (let i = 2; i < rip.length; i += 4) rip[i] += dt;
-      const spot = paint();
-      // The portrait has a pulse. You can watch it leave.
-      if ((beat -= dt) < 0) {
-        beat = 5.5;
-        if (spot && spot.bottom > 0) drop(spot.left + spot.width / 2, spot.top + spot.height / 2, 0.2);
+      if (goal) {
+        const ease = 1 - Math.exp(-dt * 5);
+        point[0] += (goal[0] - point[0]) * ease;
+        point[1] += (goal[1] - point[1]) * ease;
+        point[2] += (light - point[2]) * ease * 0.5;
       }
+      for (let i = 2; i < rip.length; i += 4) rip[i] += dt;
+      paint();
     };
     const run = () => {
       cancelAnimationFrame(raf);
       if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); }
     };
 
-    let px = -1;
-    let py = -1;
     const move = (e: PointerEvent) => {
-      const far = Math.hypot(e.clientX - px, e.clientY - py);
-      if (far < 14) return;
-      trail.set([e.clientX / cell, e.clientY / cell, Math.min(1, 0.25 + far / 90)], head * 3);
-      head = (head + 1) % TRAIL;
-      px = e.clientX;
-      py = e.clientY;
+      if (e.pointerType === "touch") return;
+      if (!goal) point.splice(0, 2, e.clientX, e.clientY);
+      goal = [e.clientX, e.clientY];
       busy = performance.now() + 900;
     };
-    const press = (e: PointerEvent) => { drop(e.clientX, e.clientY, 0.3); busy = performance.now() + 1600; };
     const asked = (e: Event) => { const { x, y, power } = (e as CustomEvent).detail; drop(x, y, power); busy = performance.now() + 2200; };
 
     const ro = new ResizeObserver(size);
@@ -192,7 +182,6 @@ export function Field() {
     cv.style.opacity = "1";
     if (!still) {
       window.addEventListener("pointermove", move, { passive: true });
-      window.addEventListener("pointerdown", press, { passive: true });
       window.addEventListener("field:ripple", asked);
       document.addEventListener("visibilitychange", run);
       run();
@@ -202,7 +191,6 @@ export function Field() {
       ro.disconnect();
       mo.disconnect();
       window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerdown", press);
       window.removeEventListener("field:ripple", asked);
       document.removeEventListener("visibilitychange", run);
     };

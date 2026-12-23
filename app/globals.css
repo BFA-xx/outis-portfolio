@@ -16,7 +16,7 @@
   --slime-ink: #0c2205;
   --violet: #5f3ccb;
   --shadow: 16 26 16;
-  --gutter: clamp(1.25rem, 5vw, 7rem);
+  --gutter: clamp(1rem, 1.5vw, 2rem);
   color-scheme: light;
 }
 
@@ -86,8 +86,8 @@ h1, h2, h3 { text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
 
 @layer components {
-  .shell { padding-inline: var(--gutter); @apply mx-auto w-full max-w-[112rem]; }
-  .shell-read { @apply max-w-[82rem]; }
+  /* Edge to edge: a thin gutter and no maximum width. */
+  .shell { padding-inline: var(--gutter); @apply w-full; }
 
   /* A section that fills the window when there is room for it to. */
   .screen { @apply flex flex-col justify-center lg:min-h-svh; }

@@ -7,14 +7,14 @@ import { PixelPortrait } from "../site/PixelPortrait";
 export function Hero() {
   return (
     <div className="overflow-x-clip">
-      <section className="shell grid min-h-[calc(100svh-5rem)] content-center items-center gap-x-16 gap-y-[clamp(1rem,3svh,2rem)] pb-24 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)] lg:pb-14">
+      <section className="shell grid min-h-[calc(100svh-5rem)] content-center items-center gap-x-12 gap-y-[clamp(1rem,3svh,2rem)] pb-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pb-8">
       <div className="order-2 lg:order-1">
-        <h1 className="text-[clamp(2.2rem,11.4vw,5rem)] font-semibold leading-[1.02] tracking-[-0.045em] lg:text-[min(5.7vw,7.25rem,13svh)]">
+        <h1 className="text-[clamp(2.2rem,11.4vw,5rem)] font-semibold leading-[1.02] tracking-[-0.045em] lg:text-[min(6vw,8rem,13.5svh)]">
           <span className="block whitespace-nowrap">Hey, I’m Outis.</span>
           <span className="whitespace-nowrap">Greek for </span>
           <span className="px-corners inline-block bg-slime px-[0.16em] pb-[0.1em] font-pixel font-normal leading-[0.95] tracking-normal text-slime-ink">nobody</span>
         </h1>
-        <p className="mt-[clamp(1rem,3svh,1.75rem)] max-w-[52ch] leading-relaxed text-ink-2 sm:text-lg lg:text-xl lg:leading-relaxed">{identity.intro}</p>
+        <p className="mt-[clamp(1rem,3svh,1.75rem)] max-w-[56ch] leading-relaxed text-ink-2 sm:text-lg lg:text-xl lg:leading-relaxed">{identity.intro}</p>
         <div className="mt-[clamp(1.25rem,4svh,2.25rem)] flex flex-wrap items-center gap-3">
           <Magnetic className="bg-slime text-slime-ink">
             <a href="#start" className="btn max-[374px]:px-4">Start a project <ArrowRight size={17} /></a>
