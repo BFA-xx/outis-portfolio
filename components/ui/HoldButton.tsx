@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import { animate, motion, useMotionValue, useTransform } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { Check } from "lucide-react";
 
 type Phase = "idle" | "holding" | "armed" | "done";
@@ -25,7 +26,7 @@ export function HoldButton({
 }) {
   const [phase, setPhaseState] = useState<Phase>("idle");
   const phaseRef = useRef<Phase>("idle");
-  const still = useReducedMotion();
+  const still = useStill();
   const fill = useMotionValue(0);
   const clip = useTransform(fill, (v) => `inset(0 ${100 - v * 100}% 0 0 round 999px)`);
   const run = useRef<ReturnType<typeof animate> | null>(null);

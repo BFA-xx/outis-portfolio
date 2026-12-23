@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { clamp } from "@/lib/motion";
 
 const N = 128; // the portrait is 128 x 128 pixels
@@ -20,7 +20,7 @@ export function PixelPortrait({ alt }: { alt: string }) {
   const box = useRef<HTMLButtonElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [live, setLive] = useState(false);
-  const still = useReducedMotion();
+  const still = useStill();
 
   useEffect(() => {
     const cv = canvas.current;

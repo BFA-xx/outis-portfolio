@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { Check, RotateCw, TriangleAlert } from "lucide-react";
 import { glide } from "@/lib/motion";
 
@@ -9,7 +10,7 @@ export type ProgressState = "idle" | "running" | "done";
 // The button becomes its own progress bar. `value` is the real count of
 // finished checks, never a timer pretending to be one.
 export function ProgressButton({ state, value, total, idle, done, ok, onClick }: { state: ProgressState; value: number; total: number; idle: string; done: string; ok: boolean; onClick: () => void }) {
-  const still = useReducedMotion();
+  const still = useStill();
   const running = state === "running";
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 
 const RIPPLES = 3;
 
@@ -70,7 +70,7 @@ export const ripple = (x: number, y: number, power = 0.16) => window.dispatchEve
 
 export function Field() {
   const ref = useRef<HTMLCanvasElement>(null);
-  const still = useReducedMotion();
+  const still = useStill();
 
   useEffect(() => {
     const cv = ref.current;

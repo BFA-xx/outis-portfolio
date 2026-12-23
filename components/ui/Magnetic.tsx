@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 
 const FIELD = 56; // px around the button where the pull starts
 const PULL = 0.17;
@@ -10,7 +11,7 @@ const PULL = 0.17;
 // the shell, which is what makes it feel like it's under tension.
 export function Magnetic({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const still = useReducedMotion();
+  const still = useStill();
   const tx = useMotionValue(0);
   const ty = useMotionValue(0);
   const x = useSpring(tx, { stiffness: 190, damping: 13, mass: 0.35 });

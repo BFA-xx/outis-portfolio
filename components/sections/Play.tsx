@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { Download } from "lucide-react";
 import { xLink } from "@/lib/data";
 import { glide } from "@/lib/motion";
@@ -35,7 +36,7 @@ const say = (e: Ending): [string, string] => {
 
 // The problem Mintooor exists to solve, as a game you can lose in four seconds.
 export function Play() {
-  const still = useReducedMotion();
+  const still = useStill();
   const [phase, setPhaseState] = useState<Phase>("idle");
   const [ending, setEnding] = useState<Ending | null>(null);
   const [travel, setTravel] = useState(640);

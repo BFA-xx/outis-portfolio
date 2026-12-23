@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, useVelocity } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { Moon, Sun } from "lucide-react";
 import { clamp } from "@/lib/motion";
 
@@ -27,7 +28,7 @@ function apply(next: Theme) {
 export function ThemeToggle() {
   const theme = useSyncExternalStore<Theme>(subscribe, read, () => "light");
   const dark = theme === "dark";
-  const still = useReducedMotion();
+  const still = useStill();
   const ref = useRef<HTMLButtonElement>(null);
 
   const target = useMotionValue(0);

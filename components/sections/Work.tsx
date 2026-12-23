@@ -2,7 +2,8 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useAnimationFrame, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { AnimatePresence, motion, useAnimationFrame, useMotionValue, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { ArrowLeft, ArrowRight, Lock, Pause, Play } from "lucide-react";
 import { projectKinds, projects, type Project, type ProjectKind } from "@/lib/data";
 import { clamp, glide } from "@/lib/motion";
@@ -69,7 +70,7 @@ interface Size { step: number; total: number; lead: number; loop: boolean; cruis
 // halt under the cursor, and keeps whatever speed you throw it with. When too
 // few projects match to fill the screen it simply lays them out and rests.
 function Rail({ items }: { items: Project[] }) {
-  const still = useReducedMotion();
+  const still = useStill();
   const row = useRef<HTMLUListElement>(null);
   const probe = useRef<HTMLSpanElement>(null);
   const x = useMotionValue(0);

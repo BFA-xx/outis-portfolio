@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { ArrowUpRight, Check, Copy, Mail, MessageCircle, Send } from "lucide-react";
 import { socials, type SocialLink } from "@/lib/data";
 import { clamp } from "@/lib/motion";
@@ -35,7 +36,7 @@ export function ContactMenu({ label, className }: { label: string; className: st
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const id = useId();
-  const still = useReducedMotion();
+  const still = useStill();
   const open = !!place;
 
   const show = () => {

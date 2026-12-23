@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { Check, Copy, Plus } from "lucide-react";
 import { clientTypes, deadlines, email, identity, services, telegramUser } from "@/lib/data";
 import { snap } from "@/lib/motion";
@@ -30,7 +31,7 @@ export function Start() {
   const [note, setNote] = useState("");
   const [via, setVia] = useState<Channel>("telegram");
   const [copied, setCopied] = useState(false);
-  const still = useReducedMotion();
+  const still = useStill();
 
   const ready = picks.length > 0 || note.trim().length > 0;
   const message = useMemo(() => compose(picks, client, when, note), [picks, client, when, note]);

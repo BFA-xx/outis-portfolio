@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { Plus } from "lucide-react";
 import { notes } from "@/lib/data";
 import { glide } from "@/lib/motion";
 
 export function Notes() {
   const [open, setOpen] = useState<string | null>(notes[0].id);
-  const still = useReducedMotion();
+  const still = useStill();
 
   return (
     <section id="notes" className="shell py-20 lg:py-28">

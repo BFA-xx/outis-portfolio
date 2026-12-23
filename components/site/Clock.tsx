@@ -1,7 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { identity } from "@/lib/data";
 import { glide } from "@/lib/motion";
 
@@ -14,7 +15,7 @@ const read = () => new Date(Date.now() + identity.utcOffset * 3600_000).toISOStr
 // My local time, so you know whether to expect a reply now or in the morning.
 export function Clock() {
   const time = useSyncExternalStore(subscribe, read, () => null);
-  const still = useReducedMotion();
+  const still = useStill();
   if (!time) return <span aria-hidden className="skel inline-block h-[1em] w-[2.6em] rounded align-middle" />;
   return (
     <time className="inline-flex tabular-nums" aria-label={time}>

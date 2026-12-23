@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,12 +16,15 @@ export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
+  // A drawn card if there is one, the plain screenshot if not.
+  const card = existsSync(join(process.cwd(), "public/og", `${p.slug}.jpg`));
+  const image = card ? { url: `/og/${p.slug}.jpg`, width: 1200, height: 630, alt: `${p.name}. ${p.tagline}` } : { url: p.image, width: 1440, height: 900, alt: p.imageAlt };
   return {
     title: p.name,
     description: p.summary,
     alternates: { canonical: `/work/${p.slug}` },
-    openGraph: { title: `${p.name} · Outis`, description: p.tagline, type: "article", url: `/work/${p.slug}`, images: [{ url: p.image, width: 1440, height: 900, alt: p.imageAlt }] },
-    twitter: { card: "summary_large_image", title: `${p.name} · Outis`, description: p.tagline, creator: xLink.handle, images: [p.image] },
+    openGraph: { title: `${p.name} · Outis`, description: p.tagline, type: "article", url: `/work/${p.slug}`, siteName: "Outis", images: [image] },
+    twitter: { card: "summary_large_image", title: `${p.name} · Outis`, description: p.tagline, creator: xLink.handle, site: xLink.handle, images: [image] },
   };
 }
 

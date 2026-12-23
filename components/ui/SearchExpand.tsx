@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 import { Search, X } from "lucide-react";
 import { glide } from "@/lib/motion";
 
@@ -21,7 +22,7 @@ export function SearchExpand({
   const [open, setOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const still = useReducedMotion();
+  const still = useStill();
 
   const set = (next: boolean) => {
     setOpen(next);

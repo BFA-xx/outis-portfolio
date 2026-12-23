@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useStill } from "@/lib/useStill";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -36,7 +37,7 @@ export function PillTabs({
   dense?: boolean;
   className?: string;
 }) {
-  const still = useReducedMotion();
+  const still = useStill();
   const wrap = useRef<HTMLDivElement>(null);
   const placed = useRef(false);
 
