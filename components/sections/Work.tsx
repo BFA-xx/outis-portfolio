@@ -19,7 +19,7 @@ const tabs = [
 ];
 
 const plain = (s: string) => s.toLowerCase().replace(/’/g, "'");
-const haystack = (p: Project) => plain([p.name, p.category, p.tagline, p.summary, p.shipped, ...p.facts.map((f) => f.value), ...p.stack].join(" "));
+const haystack = (p: Project) => plain([p.name, p.category, p.tagline, p.summary, p.shipped, p.note ?? "", ...p.facts.map((f) => f.value), ...p.stack].join(" "));
 
 export function Work() {
   const [filter, setFilter] = useState<Filter>("all");

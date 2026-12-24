@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(identity.url),
   title: { default: title, template: "%s · Outis" },
   description,
-  keywords: ["Outis", "heyoutis", "Web3 developer", "freelance Web3 developer", "crypto website developer", "token landing page", "NFT mint bot", "Telegram bot developer", "Discord bot developer", "Mintooor", "artcheck", "KOS Labs"],
+  keywords: ["Outis", "heyoutis", "Web3 developer", "freelance Web3 developer", "crypto website developer", "token landing page", "NFT mint bot", "Telegram bot developer", "Discord bot developer", "Mintooor", "artcheck", "Mazli", "KOS Labs"],
   authors: [{ name: identity.name, url: identity.url }],
   openGraph: { title, description, type: "website", url: identity.url, siteName: "Outis" },
   twitter: { card: "summary_large_image", title, description, creator: xLink.handle, site: xLink.handle },

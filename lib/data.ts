@@ -264,17 +264,17 @@ export const projects: Project[] = [
     note: squeekNote,
   },
   {
-    slug: "kos-raffles",
-    name: "KOS Raffles",
+    slug: "mazli",
+    name: "Mazli",
     kind: "community",
     category: "Whitelist raffles for communities",
     shipped: "Jun 2026",
     tagline: "Enter raffles. Win your spot. No arguments after.",
     summary:
       "Whitelist raffles for communities on Discord, Telegram and the web. Winners are drawn by a method anyone can check afterwards, wallet addresses are stored encrypted, and every campaign ends with a clean winner list and shareable proof.",
-    image: "/work/kos-raffles.webp",
-    imageAlt: "KOS Raffles home page: Enter raffles. Win your spot.",
-    liveUrl: "https://raffle.koslabs.app/",
+    image: "/work/mazli.webp",
+    imageAlt: "Mazli home page: Enter raffles. Win your spot.",
+    liveUrl: "https://mazli.xyz/",
     pingable: true,
     facts: [
       { label: "Works in", value: "Discord, Telegram and the web" },
@@ -297,6 +297,7 @@ export const projects: Project[] = [
       "A pnpm monorepo: a Prisma and Postgres data package, a discord.js v14 bot, and a Next.js dashboard. The scheduler is sweep-based and crash-safe, recomputing pending draws straight from the database on boot.",
     why: "Communities shout rigged the moment a raffle ends. I built the proof in so the argument never starts, and gave the team controls so no one has to touch a database to run a campaign.",
     stack: ["TypeScript", "discord.js", "Next.js", "Prisma", "PostgreSQL", "pdfkit"],
+    note: "Formerly KOS Raffles. The name comes from mazal, the Hebrew word for luck.",
   },
   {
     slug: "kospay",
@@ -447,7 +448,7 @@ export const projects: Project[] = [
     pingable: true,
     facts: [
       { label: "Role", value: "Co-founder and engineer" },
-      { label: "Routes to", value: "Mintooor and Raffles" },
+      { label: "Routes to", value: "Mintooor and Mazli" },
       { label: "Type", value: "Marketing site" },
     ],
     problem:
@@ -456,7 +457,7 @@ export const projects: Project[] = [
       "A single quiet page that sets the tone for the brand and gets out of the way.",
     capabilities: [
       "Introduces the studio and its products.",
-      "Sends visitors straight into Mintooor and KOS Raffles.",
+      "Sends visitors straight into Mintooor and Mazli.",
     ],
     engineering: "A small Next.js site in TypeScript and Tailwind.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
@@ -556,7 +557,7 @@ export const notes: FieldNote[] = [
     title: "Fairness only counts if anyone can check it",
     excerpt: "Trust is a feature you have to engineer, not assume.",
     body: [
-      "KOS taught me that a raffle that says ‘trust me, it’s random’ is worth nothing.",
+      "Mazli taught me that a raffle that says ‘trust me, it’s random’ is worth nothing.",
       "So the draw is verifiable: an HMAC over a committed random seed, with a PDF, an image and a CSV anyone can audit. The scheduler is crash-safe and rebuilds its state from the database, because a server can and will restart at the worst moment.",
       "Community infrastructure lives or dies on perceived fairness. Make the proof downloadable and the arguments disappear.",
     ],
@@ -584,6 +585,7 @@ export interface LogEntry {
 }
 
 export const shippingLog: LogEntry[] = [
+  { id: "mazli", when: "Dec 2026", title: "KOS Raffles became Mazli", detail: "New name, new look and its own home at mazli.xyz.", slug: "mazli" },
   { id: "beyond-evm", when: "Dec 2026", title: "Took Mintooor beyond EVM", detail: "Solana, Bitcoin and NEAR are now supported next to the 20 EVM chains.", slug: "mintooor" },
   { id: "artcheck", when: "Dec 2026", title: "Released artcheck", detail: "A free check for copied NFT art, with 166,989 known artworks behind it.", slug: "artcheck" },
   { id: "docs", when: "Dec 2026", title: "Published the Mintooor docs", detail: "A full guide to setup, every feature and its defaults." },
@@ -594,7 +596,7 @@ export const shippingLog: LogEntry[] = [
   { id: "engine", when: "Sep 2026", title: "Rebuilt launch execution for sub-second opens", detail: "Pre-signed transaction streams across the flip, a mint factory contract, and a written autopsy for every race." },
   { id: "kospay", when: "Aug 2026", title: "Started KOSpay", detail: "Stablecoin payments and requests for communities, on Arc.", slug: "kospay" },
   { id: "godpull", when: "Jul 2026", title: "Opened GodPull", detail: "A launch you play in the browser, with everything generated on the spot.", slug: "godpull" },
-  { id: "raffles", when: "Jun 2026", title: "Launched KOS Raffles", detail: "Verifiable whitelist raffles with encrypted entries, a team dashboard and exportable proof.", slug: "kos-raffles" },
+  { id: "raffles", when: "Jun 2026", title: "Launched KOS Raffles, now Mazli", detail: "Verifiable whitelist raffles with encrypted entries, a team dashboard and exportable proof.", slug: "mazli" },
   { id: "mintooor", when: "Jun 2026", title: "Shipped Mintooor", detail: "From prototype to always-on production infrastructure, handling real funds on mainnet.", slug: "mintooor" },
   { id: "web3", when: "Before", title: "Moved into Web3 full-time", detail: "Years of research into privacy, DePIN and AI infrastructure, then co-founded KOS Labs." },
   { id: "origin", when: "Before", title: "Engineering foundation", detail: "Formal engineering training and time on a real production floor, designing for throughput, quality control and failure under load." },

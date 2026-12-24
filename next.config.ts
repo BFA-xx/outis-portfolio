@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
+  // KOS Raffles was renamed. Links shared before that still have to land.
+  redirects: async () => [{ source: "/work/kos-raffles", destination: "/work/mazli", permanent: true }],
 };
 
 export default nextConfig;
